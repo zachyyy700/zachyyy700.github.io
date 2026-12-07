@@ -4,6 +4,7 @@ project:
   render:
     - "*.qmd"
     - "*.ipynb"
+    - "!posts/2026-11-8-budget/"
 
 website:
   title: "Zach Loo"

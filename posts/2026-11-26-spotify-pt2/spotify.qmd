@@ -79,3 +79,4 @@ artist_df.drop(columns=['image_url', 'spotify_url'])
 ```
 
 # Automating pulling data
+*coming soon*
