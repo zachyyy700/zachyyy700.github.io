@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.stage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;  /* arrow | strip | arrow */
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.jukebox {
+  position: relative;  /* so card.offsetLeft is measured from the strip */
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 1.5rem 0.75rem;  /* room for the active card's scale-up */
+  scrollbar-width: none;
+}
+.jukebox::-webkit-scrollbar { display: none; }
+
+.card {
+  flex: 0 0 150px;
+  aspect-ratio: 1;
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transform: scale(0.9);
+  opacity: 0.5;
+  transition: transform 0.3s, opacity 0.3s, box-shadow 0.3s;
+}
+.card img { width: 100%; height: 100%; object-fit: cover; }
+.card .info {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 0.4rem;
+  color: #fff;
+  font-size: 1rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card.active {
+  transform: scale(1.12);
+  opacity: 1;
+  z-index: 10;
+  box-shadow: 1px 5px 10px rgba(0, 0, 0, 0.5);
+}
+
+.arrow {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+}
+.arrow:hover:not(:disabled) { background: rgba(0, 0, 0, 0.85); }
+.arrow:disabled { opacity: 0.3; cursor: default; }  /* first/last track */
+
+.player-col iframe { display: block; width: 100%; }
+</style>
+<style>html, body { margin: 0; overflow: hidden; }</style>
+</head>
+<body>
+<div class="layout">
+  <div class="stage">
+    <button class="arrow" id="prev" aria-label="Previous">‹</button>
+    <div class="jukebox"><div class="card" data-uri="spotify:track:6abUfHfqIOQ7AhOe8yJUFG"><img src="https://i.scdn.co/image/ab67616d0000b2734d6e611c55db65f90ac36c4b" alt="" loading="lazy"><div class="info" title="Marina Saito"><b>crazy for you</b><br>Marina Saito</div></div>
+<div class="card" data-uri="spotify:track:4Jeaq2Tzhali3fSFjMezZy"><img src="https://i.scdn.co/image/ab67616d0000b27355e5812ec3cdf5f0ede5aa84" alt="" loading="lazy"><div class="info" title="$uicideboy$"><b>2009 Reggie Bush</b><br>$uicideboy$</div></div>
+<div class="card" data-uri="spotify:track:6dIIwvSCxyixY2y9vJmyVg"><img src="https://i.scdn.co/image/ab67616d0000b273f5ce8190f3b88f7825dad11d" alt="" loading="lazy"><div class="info" title="$uicideboy$"><b>Monochromatic</b><br>$uicideboy$</div></div>
+<div class="card" data-uri="spotify:track:545SZ72OF32Pbej9aQcjtF"><img src="https://i.scdn.co/image/ab67616d0000b273d2d6108ff81e310d78f93e94" alt="" loading="lazy"><div class="info" title="Masayuki Suzuki"><b>Psychedelic City</b><br>Masayuki Suzuki</div></div>
+<div class="card" data-uri="spotify:track:5mSRLKGJ0Uc7FW7SlJFKaP"><img src="https://i.scdn.co/image/ab67616d0000b273f5ce8190f3b88f7825dad11d" alt="" loading="lazy"><div class="info" title="$uicideboy$"><b>Full of Grace (I Refuse to Te...</b><br>$uicideboy$</div></div>
+<div class="card" data-uri="spotify:track:3xX3PvWutclSNMj2PMlBMq"><img src="https://i.scdn.co/image/ab67616d0000b273d2d6108ff81e310d78f93e94" alt="" loading="lazy"><div class="info" title="Masayuki Suzuki"><b>Hey you ?, Hey sup ?</b><br>Masayuki Suzuki</div></div>
+<div class="card" data-uri="spotify:track:7fta8aLy0WI85TQ3HYTru9"><img src="https://i.scdn.co/image/ab67616d0000b273b4f8149018fd196d1d3ee0ad" alt="" loading="lazy"><div class="info" title="pami"><b>pity dirty</b><br>pami</div></div>
+<div class="card" data-uri="spotify:track:6onNaCrSn8qICY2BrPjTF5"><img src="https://i.scdn.co/image/ab67616d0000b273c58121dfc01190ce4d6ac080" alt="" loading="lazy"><div class="info" title="TRUE"><b>WILL</b><br>TRUE</div></div>
+<div class="card" data-uri="spotify:track:1BzBLiQeqwsOkIIIlKWbig"><img src="https://i.scdn.co/image/ab67616d0000b27385dc331029627b2cf7ffa589" alt="" loading="lazy"><div class="info" title="Ado"><b>soldier game</b><br>Ado</div></div>
+<div class="card" data-uri="spotify:track:76CdvUtrmMwkSo0hBoEEum"><img src="https://i.scdn.co/image/ab67616d0000b2731362d19839c33b87ab4c4fd9" alt="" loading="lazy"><div class="info" title="スペシャルウィーク (CV. 和氣あず未), サイレンススズカ (CV. 高野麻里佳), トウカイテイオー (CV. Machico), ゴールドシップ (CV. 上田 瞳), タマモクロス (CV. 大空直美), ウイニングチケット (CV. 渡部優衣), 駿川たづな (CV. 藤井ゆきよ), 実況の赤坂さん (CV. 明坂聡美)"><b>走れウマ娘</b><br>スペシャルウィーク (CV....</div></div>
+<div class="card" data-uri="spotify:track:6v1ImlYntJ7pNA13ZzxA6z"><img src="https://i.scdn.co/image/ab67616d0000b27334c664c32403a01f2363924d" alt="" loading="lazy"><div class="info" title="Masayuki Suzuki"><b>EveryDay EveryTime</b><br>Masayuki Suzuki</div></div>
+<div class="card" data-uri="spotify:track:7jIo9b8gWhjTurZ8IAGPVz"><img src="https://i.scdn.co/image/ab67616d0000b273013e7bda94f9b24669eb1a12" alt="" loading="lazy"><div class="info" title="MISIA"><b>アイノカタチ (So Special Ver.)</b><br>MISIA</div></div>
+<div class="card" data-uri="spotify:track:0YmcHurKqkzDQeHB8zuzk0"><img src="https://i.scdn.co/image/ab67616d0000b273f5ce8190f3b88f7825dad11d" alt="" loading="lazy"><div class="info" title="$uicideboy$"><b>COUNT YOUR BLESSINGS</b><br>$uicideboy$</div></div>
+<div class="card" data-uri="spotify:track:0j0IO6hHdwcn31yzNyliMH"><img src="https://i.scdn.co/image/ab67616d0000b27355e5812ec3cdf5f0ede5aa84" alt="" loading="lazy"><div class="info" title="$uicideboy$"><b>Hypernormalisation</b><br>$uicideboy$</div></div>
+<div class="card" data-uri="spotify:track:3hv6ndi7uFT9L9wrhQCsqY"><img src="https://i.scdn.co/image/ab67616d0000b2734230e47d7122807dc73e8bc7" alt="" loading="lazy"><div class="info" title="Bhad Bhabie, Lil Yachty"><b>Gucci Flip Flops (feat. Lil Y...</b><br>Bhad Bhabie, L...</div></div>
+<div class="card" data-uri="spotify:track:328p9YLeNTjWUnL6qCXqmv"><img src="https://i.scdn.co/image/ab67616d0000b273f5ce8190f3b88f7825dad11d" alt="" loading="lazy"><div class="info" title="$uicideboy$"><b>Napoleon</b><br>$uicideboy$</div></div>
+<div class="card" data-uri="spotify:track:4Xid2bPvFoMcwp6NeUT2Ap"><img src="https://i.scdn.co/image/ab67616d0000b273be478d1d2feca9f2a2b31a3b" alt="" loading="lazy"><div class="info" title="$uicideboy$, Shakewell"><b>Six Lines, Two Dragons, and a...</b><br>$uicideboy$, S...</div></div>
+<div class="card" data-uri="spotify:track:3hETmWK6G4wLMRCADo6hXn"><img src="https://i.scdn.co/image/ab67616d0000b273a2faaed066ab92ef1dac31fe" alt="" loading="lazy"><div class="info" title="POLKADOT STINGRAY"><b>逆様</b><br>POLKADOT STING...</div></div>
+<div class="card" data-uri="spotify:track:2gkVweydDn7MmHmqXAlEzk"><img src="https://i.scdn.co/image/ab67616d0000b273db20089661aff3a8070600ca" alt="" loading="lazy"><div class="info" title="$uicideboy$"><b>Fucking Your Culture</b><br>$uicideboy$</div></div>
+<div class="card" data-uri="spotify:track:3OTSZ4ymx10oOtzsKOt4oS"><img src="https://i.scdn.co/image/ab67616d0000b2731578bc9b0a7a0fed0636c7b9" alt="" loading="lazy"><div class="info" title="Young Thug, Travis Scott"><b>Pipe Down (feat. Travis Scott)</b><br>Young Thug, Tr...</div></div></div>
+    <button class="arrow" id="next" aria-label="Next">›</button>
+  </div>
+  <div class="player-col"><div id="player"></div></div>
+</div>
+
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+<script>
+const jukebox = document.querySelector('.jukebox');
+const cards = [...jukebox.querySelectorAll('.card')];
+const prevBtn = document.getElementById('prev');
+const nextBtn = document.getElementById('next');
+const PEEK = 56;  // how much of the neighboring card stays in view when the strip scrolls
+let index = 0, controller, current, timer;
+
+function show(i) {
+  index = Math.max(0, Math.min(cards.length - 1, i));
+  cards.forEach((c, n) => c.classList.toggle('active', n === index));
+  prevBtn.disabled = index === 0;
+  nextBtn.disabled = index === cards.length - 1;
+
+  // scroll only if the active card (plus a peek of its neighbor) isn't fully visible
+  const c = cards[index];
+  const left = c.offsetLeft - PEEK;
+  const right = c.offsetLeft + c.offsetWidth + PEEK;
+  if (left < jukebox.scrollLeft) {
+    jukebox.scrollTo({ left, behavior: 'smooth' });
+  } else if (right > jukebox.scrollLeft + jukebox.clientWidth) {
+    jukebox.scrollTo({ left: right - jukebox.clientWidth, behavior: 'smooth' });
+  }
+
+  clearTimeout(timer);
+  timer = setTimeout(loadTrack, 250);  // wait out rapid clicking before reloading the player
+}
+
+function loadTrack() {
+  const uri = cards[index].dataset.uri;
+  if (controller && uri !== current) { current = uri; controller.loadUri(uri); }
+}
+
+window.onSpotifyIframeApiReady = (IFrameAPI) => {
+  current = cards[index].dataset.uri;
+  IFrameAPI.createController(
+    document.getElementById('player'),
+    { uri: current, width: '100%', height: 80 },
+    (c) => { controller = c; loadTrack(); }
+  );
+};
+
+prevBtn.onclick = () => show(index - 1);
+nextBtn.onclick = () => show(index + 1);
+cards.forEach((c, n) => c.addEventListener('click', () => show(n)));
+show(0);
+</script>
+
+</body>
+</html>

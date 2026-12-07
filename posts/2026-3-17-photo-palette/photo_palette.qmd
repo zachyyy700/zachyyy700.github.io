@@ -4,6 +4,7 @@ description: "Visualizing colors from my photos library."
 categories: [Personal, Python]
 jupyter: python3
 image: images/devs_sunset.JPG
+date: "October 14, 2026"
 ---
 
 # Introduction
@@ -57,7 +58,7 @@ Now that there's a list of all my photos, I want to only include photos that my 
 ```{python}
 #| code-fold: true
 
-def photo_filter(photo): 
+def photo_filter(photo):
     # Exclude screenshots
     if photo.screenshot:
         return False
@@ -67,7 +68,7 @@ def photo_filter(photo):
     # Exclude saved photos
     if photo.exif_info.aperture is None:
         return False
-    
+
     return True
 ```
 
@@ -173,7 +174,7 @@ def display_photo_colors(photolist, figsize):
     rows = len(valid_photos)
     fig, axes = plt.subplots(rows, cols, figsize=figsize)
     axes = axes.flatten()
-    
+
     for i, (path, img) in enumerate(valid_photos):
         # Photo row
         axes[i * 2].imshow(img)
@@ -245,10 +246,10 @@ One thing worth mentioning before utilizing K-means Clustering is the format our
 def aggregate_palette(rgb_colors, n=6, plot=False):
     arr = np.array(rgb_colors, dtype=float) / 255.0
     lab = color.rgb2lab(arr.reshape(-1, 1, 3)).reshape(-1, 3)
-    
+
     km = KMeans(n_clusters=n, random_state=42, n_init=10)
     km.fit(lab)
-    
+
     # Convert centroids back to RGB
     centroids_lab = km.cluster_centers_.reshape(-1, 1, 3)
     centroids_rgb = (color.lab2rgb(centroids_lab).reshape(-1, 3) * 255).astype(int)
@@ -319,7 +320,7 @@ for i, mo in enumerate(months):
     swatch = PILImage.new("RGB", (300, 50))
     for j, c in enumerate(palette_monthly):
         swatch.paste(PILImage.new("RGB", (50, 50), c), (j * 50, 0))
-    
+
     row, col = i // 2, i % 2
     axes[row, col].imshow(swatch)
     axes[row, col].axis('off')

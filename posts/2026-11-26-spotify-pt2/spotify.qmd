@@ -1,0 +1,81 @@
+---
+title: Spotify Stats with Python
+description: Extracting my Spotify data (again) but with Python this time.
+jupyter: my-website
+resources:
+    - jukebox.html
+image: bird.jpg
+date: "December 6, 2026"
+author:
+    affiliation: None
+---
+
+# Overview
+
+I've decided to re-vist a [previous project of mine](https://zachyyy700.github.io/posts/2025-11-18-spotify/) where I used Spotify's Web API and an R package to access my Spotify listening data. This time I'm switching to Python as my R skills have dwindled and I'm currently used to working in Python more.
+
+Also, I've been big into automating processes with Python so I'll be adding an extra part to this project where I automate running a script to pull Spotify data and get these stats on a regular basis.
+
+# The `{spotipy}` library
+
+```{python}
+#| output: false
+import spotipy
+from spotipy.oauth2 import SpotifyOAuth
+from dotenv import load_dotenv
+import pandas as pd
+load_dotenv("spotify_keys.env")
+```
+
+```{python}
+scope="user-top-read"
+sp = spotipy.Spotify(auth_manager=SpotifyOAuth(scope=scope))
+```
+
+# My Top Ten Tracks
+
+```{python}
+top_tracks = sp.current_user_top_tracks(limit=10)
+
+tracks_df = pd.DataFrame([
+    {
+        "name": item["name"],
+        "track_popularity": item["popularity"],
+        "artist": ", ".join([a["name"] for a in item["artists"]]),
+        "album_name": item["album"]["name"],
+        "album_date": item["album"]["release_date"],
+        "image_url": item["album"]["images"][0]["url"] if item["album"]["images"] else None
+    }
+    for item in top_tracks["items"]
+])
+
+tracks_df.drop(columns='image_url')
+```
+
+```{=html}
+<iframe src="jukebox.html" width="100%" height="300"
+        style="border:0" allow="autoplay; encrypted-media" loading="lazy"></iframe>
+```
+
+
+# My Top Ten Artists
+
+```{python}
+top_artists = sp.current_user_top_artists(limit=10, time_range="short_term")
+
+artist_df = pd.DataFrame([
+    {
+        "name": item["name"],
+        "popularity": item["popularity"],
+        "followers": item["followers"]["total"],
+        "genres": ", ".join(item["genres"]),
+        "image_url": item["images"][0]["url"] if item["images"] else None,
+        "spotify_url": item["external_urls"]["spotify"],
+    }
+    for item in top_artists["items"]
+])
+
+artist_df.drop(columns=['image_url', 'spotify_url'])
+```
+
+# Automating pulling data

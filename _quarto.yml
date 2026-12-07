@@ -4,7 +4,6 @@ project:
   render:
     - "*.qmd"
     - "*.ipynb"
-    - "!data/gym_data/*"
 
 website:
   title: "Zach Loo"
@@ -19,12 +18,12 @@ website:
         href: vitae.qmd
       - text: "The Blog"
         href: posts.qmd
-  page-footer: 
+  page-footer:
     right: This website is built with Quarto and GitHub Pages.
 
 format:
   html:
-    theme: 
+    theme:
       - minty
       - styles.scss
     mainfont: Cormorant Garamond
@@ -33,4 +32,3 @@ format:
     page-layout: full
 
 editor: source
-

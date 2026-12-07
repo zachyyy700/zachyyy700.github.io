@@ -13,8 +13,15 @@ environment.yml
 
 **/*.quarto_ipynb
 
+__marimo__/
+_extensions/
+# drafts
+/posts/2026-11-8-budget/
+
 # Spotify source
 /posts/2025-11-18-spotify/keys.R
+/posts/2026-11-26-spotify-pt2/spotify_keys.env
+/posts/2026-11-26-spotify-pt2/.cache
 
 # data
 data/
