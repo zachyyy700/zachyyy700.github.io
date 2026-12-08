@@ -3,18 +3,19 @@ title: Spotify Stats with Python
 description: Extracting my Spotify data (again) but with Python this time.
 jupyter: my-website
 resources:
-    - jukebox.html
+    - jukebox.*
 image: bird.jpg
 date: "December 6, 2026"
 author:
     affiliation: None
+date-modified: today
 ---
 
 # Overview
 
 I've decided to re-vist a [previous project of mine](https://zachyyy700.github.io/posts/2025-11-18-spotify/) where I used Spotify's Web API and an R package to access my Spotify listening data. This time I'm switching to Python as my R skills have dwindled and I'm currently used to working in Python more.
 
-Also, I've been big into automating processes with Python so I'll be adding an extra part to this project where I automate running a script to pull Spotify data and get these stats on a regular basis.
+Also, I've been big into automating processes with Python lately so I'll be adding an extra part to this project where I automate running a script to pull Spotify data and get these stats on a regular basis.
 
 # The `{spotipy}` library
 
